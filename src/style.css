@@ -1885,3 +1885,10 @@ em {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 520px) {
+  h1 { font-size: clamp(40px, 10.8vw, 56px); letter-spacing: -2.5px; }
+  .hero-bottom { font-size: 7px; letter-spacing: .7px; gap: 12px; }
+  .hero-bottom a { text-align: right; }
+  .about-facts { align-items: start; }
+}
