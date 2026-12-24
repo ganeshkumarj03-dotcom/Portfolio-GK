@@ -27,6 +27,7 @@ const projects = [
       "Emergency alert system activated by a power button press.",
     ],
     tech: ["Python", "NLP", "Android"],
+    repo: "https://github.com/ganeshkumarj03-dotcom/women-safety-main",
   },
   {
     title: "AI-Driven Freelancing Platform",
@@ -38,6 +39,7 @@ const projects = [
       "AI-based skill analysis for efficient project allocation.",
     ],
     tech: ["ML", "React.js", "Firebase"],
+    repo: "https://github.com/ganeshkumarj03-dotcom/AI-Freelance-Assistance",
   },
   {
     title: "Q-SAGE AI",
@@ -49,6 +51,7 @@ const projects = [
       "Analytics module for duplication detection.",
     ],
     tech: ["LLM", "RAG", "Python"],
+    repo: "https://github.com/ganeshkumarj03-dotcom/Q-SAGE-AI",
   },
   {
     title: "QR Photo Finder",
@@ -60,6 +63,7 @@ const projects = [
       "Instant photo downloads for event attendees.",
     ],
     tech: ["Computer Vision", "AI", "Node.js"],
+    repo: "https://github.com/ganeshkumarj03-dotcom/QR-PHOTO-FINDER",
   },
   {
     title: "Apollo-IO",
@@ -77,7 +81,6 @@ const projects = [
       "REST APIs",
       "Chrome Extension",
     ],
-    repo: "https://github.com/ganeshkumarj03-dotcom/Apollo-IO",
   },
 ];
 const dialog = document.querySelector("#project-dialog");
@@ -121,6 +124,7 @@ function openProject(index, opener) {
   const repoLink = document.querySelector("#dialog-repo");
   repoLink.hidden = !project.repo;
   if (project.repo) repoLink.href = project.repo;
+  else repoLink.removeAttribute("href");
   document.querySelector("#project-position").textContent =
     `${projectOrder.indexOf(index) + 1} / ${projectOrder.length}`;
   if (!dialog.open) dialog.showModal();
@@ -241,3 +245,40 @@ import("./scene.js")
       "Connected intelligence / orbital study";
     document.querySelector("#scene").removeAttribute("tabindex");
   });
+
+// Native HTML submission remains available if JavaScript is disabled.
+const contactForm = document.querySelector("#contact-form");
+let sending = false;
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending || !contactForm.reportValidity()) return;
+  sending = true;
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = document.querySelector("#form-status");
+  const originalLabel = button.innerHTML;
+  button.disabled = true;
+  button.textContent = "Sending…";
+  contactForm.setAttribute("aria-busy", "true");
+  status.textContent = "Sending your message…";
+  status.dataset.state = "pending";
+  try {
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(contactForm)).toString(),
+    });
+    if (!response.ok) throw new Error("Submission rejected");
+    contactForm.reset();
+    status.dataset.state = "success";
+    status.textContent = "Thank you! Your message has been submitted.";
+  } catch {
+    status.dataset.state = "error";
+    status.textContent =
+      "We couldn’t confirm your submission. Your message is still here. Please try again, or email ganeshkumarj03@gmail.com.";
+  } finally {
+    sending = false;
+    button.disabled = false;
+    button.innerHTML = originalLabel;
+    contactForm.removeAttribute("aria-busy");
+  }
+});

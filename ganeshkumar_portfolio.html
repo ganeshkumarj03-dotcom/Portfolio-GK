@@ -151,13 +151,6 @@
             <div class="chips">
               <span>FastAPI</span><span>PostgreSQL</span><span>LangGraph</span>
             </div>
-            <a
-              class="repo-link"
-              href="https://github.com/ganeshkumarj03-dotcom/Apollo-IO"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View GitHub repository <span aria-hidden="true">↗</span></a
-            >
           </article>
           <article class="project" data-project="2">
             <button
@@ -192,6 +185,13 @@
             <div class="chips">
               <span>LLM</span><span>RAG</span><span>Python</span>
             </div>
+            <a
+              class="repo-link"
+              href="https://github.com/ganeshkumarj03-dotcom/Q-SAGE-AI"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View GitHub repository <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="project" data-project="0">
             <button
@@ -226,6 +226,13 @@
             <div class="chips">
               <span>Python</span><span>NLP</span><span>Android</span>
             </div>
+            <a
+              class="repo-link"
+              href="https://github.com/ganeshkumarj03-dotcom/women-safety-main"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View GitHub repository <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="project" data-project="1">
             <button
@@ -263,6 +270,13 @@
             <div class="chips">
               <span>ML</span><span>React.js</span><span>Firebase</span>
             </div>
+            <a
+              class="repo-link"
+              href="https://github.com/ganeshkumarj03-dotcom/AI-Freelance-Assistance"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View GitHub repository <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="project" data-project="3">
             <button
@@ -298,6 +312,13 @@
             <div class="chips">
               <span>Computer Vision</span><span>AI</span><span>Node.js</span>
             </div>
+            <a
+              class="repo-link"
+              href="https://github.com/ganeshkumarj03-dotcom/QR-PHOTO-FINDER"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View GitHub repository <span aria-hidden="true">↗</span></a
+            >
           </article>
         </div>
         <p class="visual-disclaimer">
@@ -520,6 +541,88 @@
             I’m looking for opportunities in AI/ML and software development.<br />For
             a project, an internship, or a conversation — let’s connect.
           </p>
+          <div class="contact-form-layout">
+            <div class="form-intro">
+              <p class="eyebrow">START A CONVERSATION</p>
+              <h3>Tell me what<br />you have in mind.</h3>
+              <p>
+                Share a project idea, an opportunity, or a question. Leave your
+                email so I can reply.
+              </p>
+            </div>
+            <form
+              id="contact-form"
+              name="portfolio-contact"
+              method="POST"
+              action="/thank-you"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="portfolio-contact" />
+              <input
+                type="hidden"
+                name="subject"
+                value="New portfolio message — %{submissionId}"
+              />
+              <p class="form-honeypot" hidden>
+                <label
+                  >Leave this field empty:
+                  <input name="bot-field" tabindex="-1" autocomplete="off"
+                /></label>
+              </p>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-name"
+                    >Your name <span aria-hidden="true">*</span></label
+                  ><input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                    placeholder="Your name"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="contact-email"
+                    >Email address <span aria-hidden="true">*</span></label
+                  ><input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="contact-message"
+                  >Your message <span aria-hidden="true">*</span></label
+                ><textarea
+                  id="contact-message"
+                  name="message"
+                  rows="6"
+                  minlength="10"
+                  maxlength="5000"
+                  required
+                  placeholder="Tell me about your project or enquiry..."
+                ></textarea>
+              </div>
+              <p class="form-note">
+                Your name, email, and message will be used to respond to your
+                enquiry. Please don’t include sensitive information.
+              </p>
+              <div class="form-submit">
+                <button class="button primary" type="submit">
+                  Send message <span aria-hidden="true">↗</span>
+                </button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
           <div class="contact-links">
             <a class="email" href="mailto:ganeshkumarj03@gmail.com"
               >ganeshkumarj03@gmail.com ↗</a
@@ -535,7 +638,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 >GitHub ↗</a
-              ><a href="tel:+916369837517">+91 6369837517 ↗</a>
+              >
             </div>
           </div>
         </div>
@@ -557,7 +660,7 @@
         <a
           id="dialog-repo"
           class="button primary"
-          href="https://github.com/ganeshkumarj03-dotcom/Apollo-IO"
+          href="https://github.com/ganeshkumarj03-dotcom/Q-SAGE-AI"
           target="_blank"
           rel="noopener noreferrer"
           hidden

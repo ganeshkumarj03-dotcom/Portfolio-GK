@@ -15,3 +15,5 @@ await copyFile("ganeshkumar_portfolio.html", "dist/index.html");
 await copyFile("src/style.css", "dist/style.css");
 
 await cp("assets", "dist/assets", { recursive: true });
+
+await copyFile("thank-you.html", "dist/thank-you.html");

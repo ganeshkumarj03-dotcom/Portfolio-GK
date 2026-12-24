@@ -24,7 +24,7 @@ Open http://localhost:4173. Rebuild after source changes.
 - `src/scene.js`: Three.js geometry, lighting, drag/keyboard controls and animation lifecycle.
 - `build.mjs`: esbuild bundle with a separate lazy-loaded 3D chunk.
 
-Project summaries and dialog details are maintained separately; update both when changing a project. Apollo-IO links to the verified public repository. No unverified demo links are displayed.
+Project summaries and dialog details are maintained separately; update both when changing a project. The four personal projects link to verified public repositories. The internship project is description-only. No unverified demo links are displayed.
 
 ## Accessibility and performance
 
@@ -35,3 +35,7 @@ Native links/buttons/dialog, visible keyboard focus, skip link, Escape dismissal
 The Experience section records the Agentic AI Development Internship at Zuntra Digital, 29 June–24 July 2026, using the supplied report. No student registration number, signatures, or certificate scans are published.
 
 Netlify builds the `master` branch using `netlify.toml`, runs `npm ci && npm run build`, and publishes only `dist`. The old `/ganeshkumar_portfolio.html` URL redirects to `/`. Do not commit `node_modules`, `dist`, or `.netlify`.
+
+## Contact form
+
+The static `portfolio-contact` form uses Netlify Forms with a honeypot, browser validation, and an AJAX status message. Without JavaScript it posts to `/thank-you`. The phone number is removed. Enable Netlify form detection and configure a form submission email notification to ganeshkumarj03@gmail.com in Netlify; notification delivery is separate from HTML form registration. No mail credentials are stored in the frontend.
