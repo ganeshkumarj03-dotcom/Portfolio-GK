@@ -248,19 +248,37 @@ import("./scene.js")
 
 // Native HTML submission remains available if JavaScript is disabled.
 const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const nameField = contactForm.elements.namedItem("name");
+const messageField = contactForm.elements.namedItem("message");
 let sending = false;
+
+contactForm.addEventListener("input", (event) => {
+  event.target.setCustomValidity("");
+  if (!sending) {
+    formStatus.textContent = "";
+    delete formStatus.dataset.state;
+  }
+});
+
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (sending || !contactForm.reportValidity()) return;
+  if (sending) return;
+  nameField.setCustomValidity(nameField.value.trim() ? "" : "Please enter your name.");
+  messageField.setCustomValidity(
+    messageField.value.trim().length < messageField.minLength
+      ? "Please enter at least 10 characters, excluding spaces at either end."
+      : "",
+  );
+  if (!contactForm.reportValidity()) return;
   sending = true;
   const button = contactForm.querySelector('button[type="submit"]');
-  const status = document.querySelector("#form-status");
   const originalLabel = button.innerHTML;
   button.disabled = true;
   button.textContent = "Sending…";
   contactForm.setAttribute("aria-busy", "true");
-  status.textContent = "Sending your message…";
-  status.dataset.state = "pending";
+  formStatus.textContent = "Sending your message…";
+  formStatus.dataset.state = "pending";
   try {
     const response = await fetch("/", {
       method: "POST",
@@ -269,11 +287,11 @@ contactForm.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error("Submission rejected");
     contactForm.reset();
-    status.dataset.state = "success";
-    status.textContent = "Thank you! Your message has been submitted.";
+    formStatus.dataset.state = "success";
+    formStatus.textContent = "Thank you! Your message was submitted. Please check your email for my reply.";
   } catch {
-    status.dataset.state = "error";
-    status.textContent =
+    formStatus.dataset.state = "error";
+    formStatus.textContent =
       "We couldn’t confirm your submission. Your message is still here. Please try again, or email ganeshkumarj03@gmail.com.";
   } finally {
     sending = false;

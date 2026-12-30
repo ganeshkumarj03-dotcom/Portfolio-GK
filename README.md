@@ -38,4 +38,8 @@ Netlify builds the `master` branch using `netlify.toml`, runs `npm ci && npm run
 
 ## Contact form
 
-The static `portfolio-contact` form uses Netlify Forms with a honeypot, browser validation, and an AJAX status message. Without JavaScript it posts to `/thank-you`. The phone number is removed. Enable Netlify form detection and configure a form submission email notification to ganeshkumarj03@gmail.com in Netlify; notification delivery is separate from HTML form registration. No mail credentials are stored in the frontend.
+The live site uses Netlify Forms. Form detection is enabled and the [email notification](https://app.netlify.com/projects/ganeshkumarj03/forms?tab=notifications) covers all verified submissions. Gmail delivery was confirmed on 30 December 2026. These settings belong to the Netlify project and must be configured separately if the site moves.
+
+Keep the static form name and hidden `form-name` set to `portfolio-contact`. Leave the `bot-field` honeypot empty. JavaScript sends a URL-encoded POST to `/`. With JavaScript disabled, the browser posts to `/thank-you`. Local preview serves static files only.
+
+A successful HTTP response confirms submission. To investigate missing email, check [Verified and Spam submissions](https://app.netlify.com/projects/ganeshkumarj03/forms/6b2cbfff4946748f93ab8907) and search Gmail for `in:anywhere from:formresponses@netlify.com`. The visitor’s email sets Reply-To. Keep mail credentials out of the frontend.
